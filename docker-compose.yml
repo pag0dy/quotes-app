@@ -1,0 +1,10 @@
+services:
+  api:
+    build: ./api
+    container_name: quotes-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./api:/app          # hot-reload: cambios en código se reflejan al instante
+      - ./data:/app/data    # SQLite persiste fuera del contenedor
+    restart: unless-stopped
